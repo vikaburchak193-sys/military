@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Служба військ — Інформаційний портал</title>
+  <!-- jQuery UI тема (CSS) -->
+  <link rel="stylesheet" href="./libs/jquery-ui/1.13.2/themes/base/jquery-ui.min.css">
+  <!-- Власні стилі сайту -->
+  <link rel="stylesheet" href="./CSS/style.css" />
+</head>
+<body>
+  <!-- ======= ШАПКА САЙТУ ======= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo-wrap">
+        <!-- Логотип (замінити на свій файл) -->
+        <img src="./IMG/логотип.png" alt="Логотип" class="logo" />
+        <span class="site-title">Служба військ</span>
+      </div>
+
+      <!-- Кнопка бургер для мобільного меню -->
+      <button id="burger" aria-label="Відкрити меню" class="burger" aria-expanded="false" aria-controls="main-menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Головне меню -->
+      <nav id="main-menu" class="main-nav" aria-label="Головне меню">
+        <ul>
+          <li><a href="#home" class="nav-link active">Головна</a></li>
+          <li><a href="#about" class="nav-link">Про сайт</a></li>
+          <li><a href="#gallery" class="nav-link">Галерея</a></li>
+          <li><a href="#news" class="nav-link">Новини</a></li>
+          <li><a href="#contacts" class="nav-link">Контакти</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======= ГОЛОВНА (слайдер + React-виджет) ======= -->
+  <main class="container">
+    <section id="home" class="section visible" aria-label="Головна">
+      <!-- Слайдер зображень (jQuery) -->
+      <div class="slider" id="hero-slider" aria-roledescription="carousel">
+        <div class="slides">
+          <div class="slide is-active"><img src="./IMG/слайд 1.jpg" alt="Слайд 1"></div>
+          <div class="slide"><img src="./IMG/слайд 2.jpg" alt="Слайд 2"></div>
+          <div class="slide"><img src="./IMG/слайд 3.jpg" alt="Слайд 3"></div>
+        </div>
+        <button class="slider-btn prev" aria-label="Попередній слайд">‹</button>
+        <button class="slider-btn next" aria-label="Наступний слайд">›</button>
+      </div>
+
+      <!-- React-компонент (калькулятор строку служби) -->
+      <section class="widget react-widget">
+        <h2>Калькулятор строку служби </h2>
+        <div id="react-calculator" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <!-- ======= ПРО САЙТ (jQuery UI Accordion) ======= -->
+    <section id="about" class="section" aria-label="Про сайт">
+      <h2>Про сайт</h2>
+      <div id="about-accordion">
+        <h3>Мета порталу</h3>
+        <div>
+          <p>Інформаційний портал «Служба військ» створено для висвітлення ключових аспектів військової служби: структури, підготовки, новин та корисних матеріалів для військовослужбовців і курсантів.</p>
+        </div>
+        <h3>Функціонал</h3>
+        <div>
+          <ul>
+            <li>Адаптивний дизайн (мобільна/десктоп версії)</li>
+            <li>Слайдер на головній</li>
+            <li>Галерея з модальним переглядом</li>
+            <li>Вивід 10 головних новин + модальні «Деталі»</li>
+            <li>Контакти з вбудованою картою Google</li>
+          </ul>
+        </div>
+        <h3>Технології</h3>
+        <div>
+          <p>HTML, CSS, JavaScript, jQuery, jQuery UI, React (через CDN + Babel Standalone).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= ГАЛЕРЕЯ (клік → jQuery UI Dialog) ======= -->
+    <section id="gallery" class="section" aria-label="Галерея">
+      <h2>Галерея</h2>
+      <div class="gallery-grid" id="gallery-grid">
+        <img src="./IMG/1.jpg" alt="Фото 1" class="gallery-item" data-title="Фото 1" />
+        <img src="./IMG/2.jpg" alt="Фото 2" class="gallery-item" data-title="Фото 2" />
+        <img src="./IMG/3.jpg" alt="Фото 3" class="gallery-item" data-title="Фото 3" />
+        <img src="./IMG/4.jpg" alt="Фото 4" class="gallery-item" data-title="Фото 4" />
+        <img src="./IMG/5.jpg" alt="Фото 5" class="gallery-item" data-title="Фото 5" />
+        <img src="./IMG/6.jpg" alt="Фото 6" class="gallery-item" data-title="Фото 6" />
+      </div>
+    </section>
+
+    <!-- ======= НОВИНИ (динамічний вивід 10 топ-новин) ======= -->
+    <section id="news" class="section" aria-label="Новини">
+      <h2>Головні новини</h2>
+      <div id="news-list" class="news-list" aria-live="polite"></div>
+      <!-- Модальне вікно для «детальніше» -->
+      <div id="news-dialog" title="Новина" class="hidden">
+        <article id="news-dialog-content"></article>
+      </div>
+    </section>
+
+    <!-- ======= КОНТАКТИ (форма + карта Google) ======= -->
+    <section id="contacts" class="section" aria-label="Контакти">
+      <h2>Контакти</h2>
+      <div class="contacts-layout">
+        <form id="contact-form" class="contact-form" aria-label="Форма зворотного зв'язку">
+          <label>
+            Ім'я
+            <input type="text" name="name" required placeholder="Ваше ім'я" />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" required placeholder="you@example.com" />
+          </label>
+          <label>
+            Дата візиту (jQuery UI Datepicker)
+            <input type="text" id="visit-date" name="date" placeholder="Оберіть дату" />
+          </label>
+          <label>
+            Повідомлення
+            <textarea name="message" rows="4" placeholder="Ваше повідомлення..."></textarea>
+          </label>
+          <button type="submit" class="btn">Надіслати</button>
+          <p id="form-status" class="form-status" aria-live="polite"></p>
+        </form>
+
+        <div class="map-wrap" aria-label="Карта Google">
+          <!-- Вбудована карта без ключа API (можна змінити місце) -->
+          <iframe
+            src="https://www.google.com/maps?q=Military%20Institute%20of%20Telecommunications%20and%20Information%20Technologies&output=embed"
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="Google Map"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======= ФУТЕР ======= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Служба військ. Усі права захищено.</p>
+      <nav aria-label="Соцмережі">
+        <a href="#" aria-label="Facebook">Facebook</a>
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="X / Twitter">X</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ======= СКРИПТИ ======= -->
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- jQuery UI -->
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+  <!-- React + ReactDOM (UMD) -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <!-- Babel Standalone для JSX у файлі react-widget.jsx -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Локальні скрипти сайту -->
+  <script src="./JS/app.js"></script>
+  <!-- Підключення JSX-файлу з React-компонентом через Babel -->
+  <script type="text/babel" data-type="module" src="./JSX/react-widget.jsx"></script>
+</body>
+</html>
